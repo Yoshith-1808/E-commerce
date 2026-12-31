@@ -349,6 +349,7 @@ function App() {
         x = r.left + r.width / 2;
         y = r.top + r.height / 2;
       }
+
       setPixelTransition({ x, y, targetTheme });
     },
     [theme, pixelTransition]
