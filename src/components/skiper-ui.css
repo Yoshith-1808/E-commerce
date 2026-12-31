@@ -1,0 +1,407 @@
+/* Skiper UI + Shadcn-inspired Design System for crimsonMart */
+
+:root {
+  --skiper-crimson: #b11226;
+  --skiper-crimson-hover: #960e20;
+  --skiper-crimson-bright: #dc143c;
+  --skiper-blush: #fde8ec;
+  --skiper-ink: #111113;
+  --skiper-muted: #64646d;
+  --skiper-surface: #ffffff;
+  --skiper-surface-alt: #f7f7f9;
+  --skiper-border: rgba(17, 17, 19, 0.09);
+  --skiper-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base Skiper Button */
+.skiper-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.24s var(--skiper-spring),
+    box-shadow 0.24s ease,
+    background 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    opacity 0.2s ease;
+}
+
+.skiper-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(177, 18, 38, 0.22);
+}
+
+.skiper-btn:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+}
+
+.skiper-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.965);
+}
+
+.skiper-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Radii */
+.skiper-btn--rounded-md {
+  border-radius: 12px;
+}
+
+.skiper-btn--rounded-lg {
+  border-radius: 14px;
+}
+
+/* Sizes */
+.skiper-btn--xs {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.skiper-btn--sm {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.skiper-btn--md {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+.skiper-btn--lg {
+  height: 46px;
+  padding: 0 24px;
+  font-size: 15px;
+}
+
+.skiper-btn--icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+}
+
+.skiper-btn--icon-sm {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+
+.skiper-btn--full {
+  width: 100%;
+}
+
+/* Variants */
+.skiper-btn--primary {
+  background: linear-gradient(180deg, #1b3150 0%, #112036 100%);
+  color: #f4f7fb;
+  border-color: rgba(19, 35, 58, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 247, 251, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    0 10px 24px -6px rgba(19, 35, 58, 0.34);
+}
+
+.skiper-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #244067 0%, #152842 100%);
+  border-color: rgba(191, 168, 139, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 247, 251, 0.34),
+    0 14px 28px -6px rgba(19, 35, 58, 0.42);
+}
+
+[data-theme="dark"] .skiper-btn--primary {
+  background: linear-gradient(180deg, #7c2233 0%, #561522 100%);
+  color: #f3e8d8;
+  border-color: rgba(227, 212, 190, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 232, 216, 0.26),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 10px 24px -6px rgba(107, 28, 43, 0.42);
+}
+
+[data-theme="dark"] .skiper-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #8c283b 0%, #631928 100%);
+  border-color: rgba(227, 212, 190, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 232, 216, 0.38),
+    0 14px 28px -6px rgba(107, 28, 43, 0.52);
+}
+
+.skiper-btn--secondary {
+  background: linear-gradient(180deg, rgba(249, 251, 254, 0.94) 0%, rgba(232, 224, 212, 0.72) 100%);
+  color: #13233a;
+  border-color: rgba(191, 168, 139, 0.42);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 6px 16px rgba(19, 35, 58, 0.08);
+}
+
+.skiper-btn--secondary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, rgba(225, 214, 198, 0.85) 100%);
+  border-color: rgba(19, 35, 58, 0.42);
+  color: #13233a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 10px 22px rgba(19, 35, 58, 0.12);
+}
+
+[data-theme="dark"] .skiper-btn--secondary {
+  background: linear-gradient(180deg, rgba(28, 23, 25, 0.88) 0%, rgba(16, 14, 15, 0.86) 100%);
+  color: #e3d4be;
+  border-color: rgba(227, 212, 190, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(227, 212, 190, 0.12),
+    0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .skiper-btn--secondary:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(44, 30, 34, 0.92) 0%, rgba(24, 17, 19, 0.9) 100%);
+  border-color: rgba(227, 212, 190, 0.44);
+}
+
+.skiper-btn--dark {
+  background: linear-gradient(180deg, rgba(36, 32, 29, 0.72) 0%, rgba(22, 20, 18, 0.62) 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 22px -4px rgba(0, 0, 0, 0.28);
+}
+
+.skiper-btn--dark:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(46, 41, 37, 0.82) 0%, rgba(28, 25, 23, 0.74) 100%);
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 12px 28px -4px rgba(0, 0, 0, 0.36);
+}
+
+.skiper-btn--outline {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.skiper-btn--outline:hover:not(:disabled) {
+  background: rgba(220, 20, 60, 0.28);
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.skiper-btn--ghost {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  border-color: transparent;
+}
+
+.skiper-btn--ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* Badge inside button */
+.skiper-btn__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.22);
+  color: inherit;
+}
+
+.skiper-btn--secondary .skiper-btn__badge {
+  background: var(--skiper-crimson);
+  color: #ffffff;
+}
+
+/* =========================================================
+   Skiper43-Inspired Category Dock with Floating Tooltip
+   ========================================================= */
+.skiper43-dock {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(17, 17, 19, 0.08);
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 30px -10px rgba(0, 0, 0, 0.1),
+    0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.skiper43-dock__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--skiper-muted);
+  font-family: "Inter", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition:
+    transform 0.26s var(--skiper-spring),
+    color 0.2s ease,
+    background 0.24s ease,
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+}
+
+.skiper43-dock__item:hover {
+  color: var(--skiper-ink);
+  background: rgba(17, 17, 19, 0.045);
+  transform: translateY(-1px);
+}
+
+.skiper43-dock__item:active {
+  transform: scale(0.95);
+}
+
+.skiper43-dock__item--active {
+  color: #ffffff;
+  background: linear-gradient(180deg, #cb152d 0%, #b11226 100%);
+  border-color: rgba(130, 8, 24, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 6px 16px -4px rgba(177, 18, 38, 0.45);
+}
+
+.skiper43-dock__item--active:hover {
+  color: #ffffff;
+  background: linear-gradient(180deg, #dc1731 0%, #9b0e20 100%);
+}
+
+.skiper43-dock__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s var(--skiper-spring);
+}
+
+.skiper43-dock__item:hover .skiper43-dock__icon {
+  transform: scale(1.12);
+}
+
+/* Skiper43 Floating Tooltip */
+.skiper43-dock__tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px) scale(0.92);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #141416;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  transition:
+    opacity 0.2s ease,
+    transform 0.28s var(--skiper-spring);
+  z-index: 30;
+}
+
+.skiper43-dock__tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #141416;
+}
+
+.skiper43-dock__item:hover .skiper43-dock__tooltip,
+.skiper43-dock__item:focus-visible .skiper43-dock__tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* Skiper UI Liquid Glass Card Surface */
+.skiper-card-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(42, 37, 33, 0.56) 0%,
+    rgba(30, 26, 23, 0.46) 55%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 26px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+    0 22px 50px -16px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 0.36s var(--skiper-spring),
+    box-shadow 0.36s var(--skiper-spring),
+    border-color 0.24s ease;
+}
+
+.skiper-card-surface:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.48),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.16),
+    0 28px 60px -14px rgba(0, 0, 0, 0.36);
+}
+
+@media (max-width: 640px) {
+  .skiper43-dock {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 20px;
+  }
+
+  .skiper43-dock__tooltip {
+    display: none;
+  }
+}
